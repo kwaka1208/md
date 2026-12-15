@@ -47,13 +47,14 @@ import Layout from '../layouts/Layout.astro';
             <h3 style="margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 5px;">
                 1. プロンプト作成用メタプロンプト</h3>
             <p style="font-size: 0.9rem; color: var(--text-color); opacity: 0.8; margin-top: 5px; margin-bottom: 5px;">
-                生成AIに「最適なプロンプト」を作らせるためのテンプレートです。</p>
+                AIと一緒に、目的に合ったプロンプトを作るためのテンプレートです。</p>
             <div style="background-color: var(--code-bg); padding: 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 15px; border: 1px solid var(--border-color);">
                 <strong>💡 使い方：</strong><br>
                 1. 下のボタンを押してエディタにテンプレートを挿入。<br>
-                2. <code>[ここにあなたが達成したい目的を入力してください]</code> の部分に、AIにやってほしいこと（例：「ブログのタイトルを10個考えて」）を書きます。<br>
-                3. 書いた文章を全部コピーしてChatGPTやClaudeなどに貼り付けて送信します。<br>
-                4. AIが「最適な指示文（プロンプト）」を作ってくれるので、それを使って目的の作業を行います。
+                2. 「達成したいこと」の <code>[ ]</code> の部分に、AIにやってほしいこと（例：「ブログのタイトルを10個考えて」）を書きます。<br>
+                3. 全文をコピーしてChatGPTやClaudeなどに送ります。<br>
+                4. AIが足りない情報を質問してくるので、答えます。<br>
+                5. AIが作ったプロンプトを使って、目的の作業を頼みます。
             </div>
             <button class="btn btn-primary" id="insertMetaBtn" style="margin-bottom: 25px;">📝
                 エディタにメタプロンプトを挿入</button>
@@ -61,7 +62,7 @@ import Layout from '../layouts/Layout.astro';
             <h3 style="font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 5px;">2.
                 汎用プロンプトテンプレート</h3>
             <p style="font-size: 0.9rem; color: var(--text-color); opacity: 0.8; margin-top: 5px; margin-bottom: 15px;">
-                よく使うプロンプトのひな型です。クリックするとエディタに挿入されます。</p>
+                よく使うプロンプトのひな型です。クリックするとエディタに挿入されます。<code>[ ]</code> の部分を書き換えて使ってください。</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button class="btn" id="btnSummary">📄 文章の要約</button>
                 <button class="btn" id="btnProofread">✅ 文章の校正</button>

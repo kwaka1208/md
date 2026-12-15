@@ -1,3 +1,6 @@
+// Layout.astro が付けた ?v=バージョン を、テンプレートなどの読み込みにも使う（キャッシュ対策）
+const ASSET_VERSION = new URL(document.currentScript.src).searchParams.get('v') || '';
+
 const editor = document.getElementById('editor');
 const preview = document.getElementById('preview');
 
@@ -435,7 +438,7 @@ ${preview.innerHTML}
 async function downloadPdf() {
     const currentFile = files.find(f => f.id === currentFileId);
     const title = currentFile && currentFile.title ? currentFile.title : 'document';
-    const cssUrl = `${window.location.origin}/assets/pdf.css`;
+    const cssUrl = `${window.location.origin}/assets/pdf.css?v=${ASSET_VERSION}`;
 
     let cssText = '';
     try {
@@ -684,7 +687,7 @@ function closePromptOnOutside(e) {
 
 async function insertPrompt(type) {
     try {
-        const response = await fetch(`/assets/prompts/${type}.md`);
+        const response = await fetch(`/assets/prompts/${type}.md?v=${ASSET_VERSION}`);
         if (!response.ok) throw new Error('ネットワークエラー');
         const promptText = await response.text();
 
