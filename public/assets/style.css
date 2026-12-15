@@ -402,3 +402,33 @@ textarea#editor {
         font-size: 1.1rem; /* アイコンを少し大きめに */
     }
 }
+
+/* ドラッグ＆ドロップ用オーバーレイ */
+.drop-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 102, 204, 0.15);
+    border: 4px dashed var(--primary-color);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.drop-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.drop-overlay-message {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

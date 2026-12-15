@@ -574,6 +574,80 @@ async function importZip(event) {
     }
 }
 
+// ドラッグ＆ドロップで .md ファイルを新規ファイルとして読み込む
+const dropOverlay = document.getElementById('dropOverlay');
+let dragDepth = 0;
+
+function isFileDrag(e) {
+    return e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
+}
+
+async function importDroppedFiles(fileList) {
+    const mdFiles = Array.from(fileList).filter(f => /\.(md|markdown)$/i.test(f.name));
+    if (mdFiles.length === 0) {
+        alert('Markdownファイル（.md）をドロップしてください。');
+        return;
+    }
+
+    const newFiles = [];
+    for (const f of mdFiles) {
+        try {
+            const textContent = await f.text();
+            newFiles.push({
+                id: 'doc_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                title: f.name.replace(/\.(md|markdown)$/i, '') || '無題のドキュメント',
+                content: textContent
+            });
+        } catch (error) {
+            console.error('ファイル読み込みエラー', f.name, error);
+        }
+    }
+
+    if (newFiles.length === 0) {
+        alert('ファイルの読み込みに失敗しました。');
+        return;
+    }
+
+    files = files.concat(newFiles);
+    currentFileId = newFiles[newFiles.length - 1].id;
+
+    saveFilesToStorage();
+    localStorage.setItem(STORAGE_CURRENT_KEY, currentFileId);
+    updateFileList();
+    loadFile();
+
+    if (newFiles.length > 1) {
+        alert(`${newFiles.length}個のファイルを読み込みました。`);
+    }
+}
+
+document.addEventListener('dragenter', (e) => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    dropOverlay.classList.add('active');
+});
+
+document.addEventListener('dragover', (e) => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+});
+
+document.addEventListener('dragleave', (e) => {
+    if (!isFileDrag(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) dropOverlay.classList.remove('active');
+});
+
+document.addEventListener('drop', (e) => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    dropOverlay.classList.remove('active');
+    importDroppedFiles(e.dataTransfer.files);
+});
+
 let isDark = false;
 function toggleTheme() {
     isDark = !isDark;

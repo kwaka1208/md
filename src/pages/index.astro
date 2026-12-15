@@ -33,6 +33,11 @@ import Layout from '../layouts/Layout.astro';
     </div>
 </div>
 
+<!-- ドラッグ＆ドロップ用オーバーレイ -->
+<div class="drop-overlay" id="dropOverlay">
+    <div class="drop-overlay-message">📄 ここにドロップして Markdown を読み込み</div>
+</div>
+
 <!-- ヘルプモーダル -->
 <div class="modal-overlay" id="helpModal">
     <div class="modal-content" style="max-width: 700px; max-height: 85vh; overflow-y: auto;">
@@ -50,6 +55,7 @@ import Layout from '../layouts/Layout.astro';
             <ul>
                 <li><strong>自動保存：</strong> 入力した内容は自動的にブラウザに保存されます。</li>
                 <li><strong>複数ファイル：</strong> 「➕ 新規」から新しいファイルを作成し、ドロップダウンで切り替えられます。</li>
+                <li><strong>ドラッグ＆ドロップ：</strong> Markdownファイル（.md）を画面にドロップすると、新しいファイルとして追加されます。</li>
                 <li><strong>自動リスト：</strong> <code>- </code> や <code>1. </code> で改行するとリストが自動継続します。</li>
                 <li><strong>インデント：</strong> <code>Tab</code> キーで字下げ、<code>Shift + Tab</code> で字下げを戻せます。</li>
                 <li><strong>出力：</strong> HTML形式やMarkdown形式でのコピー、ファイルダウンロードが可能です。</li>
