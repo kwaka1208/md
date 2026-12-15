@@ -6,7 +6,7 @@ import Layout from '../layouts/Layout.astro';
     <h1>Markdown Editor</h1>
     <div style="display: flex; gap: 10px; align-items: center;">
         <button class="header-btn" id="promptBtn" title="AIへの指示を作る">💡<span class="btn-text"> AIへの指示を作る</span></button>
-        <button class="theme-toggle" id="helpBtn" title="使い方">❓</button>
+        <a class="theme-toggle" id="helpBtn" href="/help/" target="_blank" rel="noopener" title="使い方（新しいタブで開きます）">❓</a>
         <button class="theme-toggle" id="themeBtn" title="ダークモード切替">🌙</button>
     </div>
 </header>
@@ -35,58 +35,6 @@ import Layout from '../layouts/Layout.astro';
 
 <!-- ドラッグ＆ドロップ用オーバーレイ -->
 <div class="drop-overlay" id="dropOverlay"></div>
-
-<!-- ヘルプモーダル -->
-<div class="modal-overlay" id="helpModal">
-    <div class="modal-content" style="max-width: 700px; max-height: 85vh; overflow-y: auto;">
-        <div class="modal-header">
-            <h2>使い方と免責事項</h2>
-            <button class="modal-close" id="helpCloseBtn">&times;</button>
-        </div>
-        <div class="modal-body">
-            <p>ブラウザで軽快に動作するMarkdownエディタです。<br>
-                <a href="https://backlog.com/ja/blog/how-to-write-markdown/" target="_blank"
-                    rel="noopener noreferrer"
-                    style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">🔗
-                    【マークダウン記法とは？】マークダウンの書き方を網羅的に解説（公開：株式会社ヌーラボ）</a>
-            </p>
-            <ul>
-                <li><strong>自動保存：</strong> 入力した内容は自動的にブラウザに保存されます。</li>
-                <li><strong>複数ファイル：</strong> 「➕ 新規」から新しいファイルを作成し、ドロップダウンで切り替えられます。</li>
-                <li><strong>自動リスト：</strong> <code>- </code> や <code>1. </code> で改行するとリストが自動継続します。</li>
-                <li><strong>インデント：</strong> <code>Tab</code> キーで字下げ、<code>Shift + Tab</code> で字下げを戻せます。</li>
-                <li><strong>出力：</strong> 「📁 ファイル操作」から、Markdown・HTML形式でのコピーと、Markdown・HTML・PDF形式でのダウンロードができます。すべてのファイルをZIPでまとめてエクスポートすることもできます。</li>
-                <li><strong>読み込み：</strong> Markdownファイル（.md）を画面にドラッグ＆ドロップすると、新しいファイルとして追加されます。複数のファイルをまとめてドロップすることもできます。ZIPファイルは「📁 ファイル操作」→「インポート」から読み込めます。</li>
-            </ul>
-
-            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0 15px;">
-
-            <h3 style="margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 5px;">
-                💡 プロンプト作成支援について</h3>
-            <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px;">ヘッダーの「💡
-                AIへの指示を作る」ボタンから、AIを強力に活用するための指示文（プロンプト）を入力できます。</p>
-            <ul>
-                <li style="margin-bottom: 10px;"><strong>メタプロンプト：</strong>
-                    AI自身に「最適なプロンプト」を作らせるためのテンプレートです。<code>[目的]</code>を書き換えてChatGPT等に送信するだけで、質の高いプロンプトを生成してくれます。</li>
-                <li><strong>汎用テンプレート：</strong> 「要約」「校正」「翻訳」「コード解説」「アイデア出し」など、日常業務でよく使うプロンプトのひな型をワンクリックで挿入できます。</li>
-            </ul>
-
-            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0 15px;">
-
-            <h3 style="margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 5px;">
-                ご利用の前にご確認ください（免責事項）</h3>
-            <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px;">本ツールは <strong><a
-                        href="https://crssrds.jp/" target="_blank" rel="noopener noreferrer"
-                        style="color: var(--primary-color); text-decoration: none;">クロスロード株式会社</a></strong>
-                が提供するMarkdownエディタです。<br>ご利用にあたり、以下の事項について同意したものとみなします：</p>
-            <ul>
-                <li>本ツールを利用して生じた如何なる損害についても、当方では責任を負いかねます。</li>
-                <li>入力されたデータはお使いのブラウザ内部（ローカル環境）にのみ保存され、外部サーバー等には送信されません。</li>
-                <li>ブラウザのキャッシュクリア等によりデータが失われる可能性があります。重要なデータは各自で保存してください。</li>
-            </ul>
-        </div>
-    </div>
-</div>
 
 <!-- プロンプトモーダル -->
 <div class="modal-overlay" id="promptModal">

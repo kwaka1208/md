@@ -3,8 +3,11 @@ import pkg from '../../package.json';
 
 interface Props {
   title?: string;
+  /** エディタ本体の JS を読み込むか（ヘルプページなどでは false） */
+  loadEditor?: boolean;
+  bodyClass?: string;
 }
-const { title = 'Markdown Editor' } = Astro.props;
+const { title = 'Markdown Editor', loadEditor = true, bodyClass } = Astro.props;
 const siteUrl = 'https://md.crssrds.jp';
 const version = `v${pkg.version}`;
 const copyright = 'crossroads inc.';
@@ -86,7 +89,7 @@ const copyright = 'crossroads inc.';
     <meta name="theme-color" content="#003f5c" />
     <link rel="stylesheet" href={`/assets/style.css?v=${pkg.version}`} />
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
     <footer class="footer-fixed">
       <div class="footer-content">
@@ -101,6 +104,6 @@ const copyright = 'crossroads inc.';
         </span>
       </div>
     </footer>
-    <script src={`/assets/editor.js?v=${pkg.version}`} is:inline></script>
+    {loadEditor && <script src={`/assets/editor.js?v=${pkg.version}`} is:inline></script>}
   </body>
 </html>

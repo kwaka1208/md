@@ -419,3 +419,145 @@ textarea#editor {
     opacity: 1;
     pointer-events: auto;
 }
+
+/* ヘッダーのリンクをボタンと同じ見た目にする */
+a.theme-toggle,
+a.header-btn {
+    text-decoration: none;
+}
+
+/* ヘルプページ（読み物なのでスクロールさせる） */
+@media (prefers-color-scheme: dark) {
+    body.help-page {
+        --bg-color: #0d1117;
+        --surface-color: #161b22;
+        --text-color: #c9d1d9;
+        --border-color: #30363d;
+        --primary-color: #58a6ff;
+        --header-bg: #161b22;
+        --code-bg: #161b22;
+    }
+}
+
+body.help-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: auto;
+}
+
+body.help-page header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.help-main {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+    box-sizing: border-box;
+    line-height: 1.8;
+}
+
+.help-main a {
+    color: var(--primary-color);
+}
+
+.help-main section {
+    scroll-margin-top: 70px;
+    margin-top: 40px;
+}
+
+.help-main h2 {
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.help-main h3 {
+    font-size: 1.05rem;
+    margin-top: 24px;
+}
+
+.help-main code {
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.help-main pre {
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+.help-main pre code {
+    border: none;
+    padding: 0;
+}
+
+.help-main table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.help-main th,
+.help-main td {
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.help-main th {
+    background-color: var(--code-bg);
+}
+
+.help-main dt {
+    font-weight: bold;
+    margin-top: 14px;
+}
+
+.help-main dd {
+    margin-left: 1.2em;
+}
+
+.help-toc {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+
+.help-toc h2 {
+    font-size: 1rem;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.help-toc ol {
+    margin: 8px 0 0;
+    padding-left: 1.5em;
+    columns: 2;
+}
+
+.help-back {
+    margin-top: 40px;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .help-main { padding: 16px 14px 40px; }
+    .help-toc ol { columns: 1; }
+    body.help-page h1 { font-size: 1rem; }
+}

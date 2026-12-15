@@ -35,8 +35,9 @@ npm run preview # ビルド結果の確認
 
 | パス | 内容 |
 | --- | --- |
-| `src/pages/index.astro` | 画面のマークアップ（ヘルプやファイル操作などのモーダルを含む） |
-| `src/layouts/Layout.astro` | 共通の `<head>`（CSP、外部ライブラリの読み込み）とフッター |
+| `src/pages/index.astro` | エディタ画面のマークアップ（ファイル操作などのモーダルを含む） |
+| `src/pages/help.astro` | 使い方のページ（`/help/`）。エディタの ❓ から新しいタブで開く |
+| `src/layouts/Layout.astro` | 共通の `<head>`（CSP、外部ライブラリの読み込み）とフッター。`loadEditor={false}` で `editor.js` を読み込まない |
 | `public/assets/editor.js` | エディタの処理すべて（保存、プレビュー、入出力、ドラッグ＆ドロップ） |
 | `public/assets/style.css` | 画面のスタイル |
 | `public/assets/pdf.css` | PDF 出力用のスタイル |

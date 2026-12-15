@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="使い方 | Markdown Editor" loadEditor={false} bodyClass="help-page">
+<header>
+    <h1>Markdown Editor の使い方</h1>
+    <a class="header-btn" href="/">← エディタに戻る</a>
+</header>
+
+<main class="help-main">
+    <nav class="help-toc" aria-label="目次">
+        <h2>目次</h2>
+        <ol>
+            <li><a href="#intro">はじめに</a></li>
+            <li><a href="#screen">画面の見かた</a></li>
+            <li><a href="#files">ファイルの管理</a></li>
+            <li><a href="#writing">書く</a></li>
+            <li><a href="#import">読み込み</a></li>
+            <li><a href="#export">出力</a></li>
+            <li><a href="#prompt">AIへの指示を作る</a></li>
+            <li><a href="#storage">データの保存とバックアップ</a></li>
+            <li><a href="#trouble">困ったとき</a></li>
+            <li><a href="#disclaimer">免責事項・提供者</a></li>
+        </ol>
+    </nav>
+
+    <section id="intro">
+        <h2>はじめに</h2>
+        <p>Markdown Editor は、ブラウザだけで動く Markdown エディタです。インストールも会員登録もいりません。左に Markdown を書くと、右にその仕上がりが表示されます。</p>
+        <p>書いた内容は、お使いのブラウザの中にだけ保存されます。外部のサーバーには送りません。</p>
+        <p>Markdown の書き方を一から知りたい方は、こちらの記事がまとまっています。<br>
+            <a href="https://backlog.com/ja/blog/how-to-write-markdown/" target="_blank" rel="noopener noreferrer">【マークダウン記法とは？】マークダウンの書き方を網羅的に解説（公開：株式会社ヌーラボ）</a></p>
+    </section>
+
+    <section id="screen">
+        <h2>画面の見かた</h2>
+        <table>
+            <thead><tr><th>場所</th><th>できること</th></tr></thead>
+            <tbody>
+                <tr><td>ヘッダー</td><td>💡「AIへの指示を作る」、❓ この使い方を開く、🌙 ダークモードの切り替え</td></tr>
+                <tr><td>ファイルのバー</td><td>ファイルの切り替え（ドロップダウン）、➕「新規」、✏️「名前変更」、📁「ファイル操作」</td></tr>
+                <tr><td>Editor（左）</td><td>Markdown を書く場所です。</td></tr>
+                <tr><td>Preview（右）</td><td>書いた内容の仕上がりです。左右のスクロールは連動します。</td></tr>
+                <tr><td>フッター</td><td>バージョン番号と提供者です。</td></tr>
+            </tbody>
+        </table>
+        <p>画面の幅が狭いとき（スマートフォンなど）は、Editor と Preview が上下に並びます。</p>
+    </section>
+
+    <section id="files">
+        <h2>ファイルの管理</h2>
+        <dl>
+            <dt>自動保存</dt>
+            <dd>入力した内容は、その場で自動的に保存されます。保存ボタンはありません。</dd>
+            <dt>新しく作る</dt>
+            <dd>「➕ 新規」を押して名前を入れると、空のファイルができます。</dd>
+            <dt>切り替える</dt>
+            <dd>ファイルのバーのドロップダウンから選びます。</dd>
+            <dt>名前を変える</dt>
+            <dd>「✏️ 名前変更」を押します。この名前は、ダウンロードするときのファイル名にも使われます。</dd>
+            <dt>削除する</dt>
+            <dd>「📁 ファイル操作」→「🗑️ 現在のファイルを削除」を押します。削除したファイルは元に戻せません。なお、最後の1つは削除できません。</dd>
+        </dl>
+    </section>
+
+    <section id="writing">
+        <h2>書く</h2>
+        <h3>入力の補助</h3>
+        <ul>
+            <li><strong>リストの自動継続：</strong><code>- </code> や <code>1. </code> で始まる行で改行すると、次の行にも記号や番号が入ります。何も書かずにもう一度改行すると、リストが終わります。</li>
+            <li><strong>字下げ：</strong><code>Tab</code> キーで字下げ、<code>Shift + Tab</code> で字下げを戻します。複数行を選んでまとめて字下げすることもできます。番号付きリストは、字下げに合わせて番号が振り直されます。</li>
+        </ul>
+
+        <h3>よく使う書き方</h3>
+        <table>
+            <thead><tr><th>書きたいもの</th><th>書き方</th></tr></thead>
+            <tbody>
+                <tr><td>見出し</td><td><code># 大見出し</code>　<code>## 中見出し</code>　<code>### 小見出し</code></td></tr>
+                <tr><td>太字</td><td><code>**太字**</code></td></tr>
+                <tr><td>斜体</td><td><code>*斜体*</code></td></tr>
+                <tr><td>取り消し線</td><td><code>~~取り消し~~</code></td></tr>
+                <tr><td>箇条書き</td><td><code>- 項目</code></td></tr>
+                <tr><td>番号付きリスト</td><td><code>1. 項目</code></td></tr>
+                <tr><td>チェックボックス</td><td><code>- [ ] 未完了</code>　<code>- [x] 完了</code></td></tr>
+                <tr><td>リンク</td><td><code>[表示する文字](https://example.com)</code></td></tr>
+                <tr><td>引用</td><td><code>&gt; 引用する文章</code></td></tr>
+                <tr><td>区切り線</td><td><code>---</code></td></tr>
+                <tr><td>表</td><td><code>| 見出し | 見出し |</code> の次の行に <code>| --- | --- |</code>、そのあとに行を並べます</td></tr>
+                <tr><td>コード（文中）</td><td><code>`コード`</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>コードブロック</h3>
+        <p>コードは <code>```</code> で囲みます。最初の <code>```</code> のあとに言語名（<code>js</code>、<code>python</code> など）を書くと、その言語に合わせて色分けされます。言語名がなくても、自動で判別して色分けします。</p>
+<pre><code>```js
+console.log('Hello');
+```</code></pre>
+    </section>
+
+    <section id="import">
+        <h2>読み込み</h2>
+        <dl>
+            <dt>Markdown ファイル（.md）</dt>
+            <dd>ファイルをエディタの画面にドラッグ＆ドロップすると、新しいファイルとして追加されます。複数のファイルをまとめてドロップすることもできます。ファイル名（拡張子を除く）が、そのままファイルの名前になります。</dd>
+            <dt>ZIP ファイル</dt>
+            <dd>「📁 ファイル操作」→「インポート」→「📂 Markdown形式 (ZIP)」から選びます。ZIP の中の .md ファイルが、それぞれ新しいファイルとして追加されます。</dd>
+        </dl>
+        <p>どちらの方法でも、今あるファイルは上書きされません。同じ名前のファイルがあっても、別のファイルとして追加されます。</p>
+    </section>
+
+    <section id="export">
+        <h2>出力</h2>
+        <p>どれも「📁 ファイル操作」から使います。</p>
+        <table>
+            <thead><tr><th>メニュー</th><th>形式</th><th>内容</th></tr></thead>
+            <tbody>
+                <tr><td rowspan="2">クリップボードへコピー</td><td>Markdown</td><td>書いた Markdown をそのままコピーします。</td></tr>
+                <tr><td>HTML</td><td>プレビューの HTML をコピーします。ブログや CMS に貼り付けるときに使えます。</td></tr>
+                <tr><td rowspan="4">エクスポート</td><td>Markdown</td><td>今のファイルを .md でダウンロードします。</td></tr>
+                <tr><td>HTML</td><td>見た目を整えた HTML ファイルでダウンロードします。そのままブラウザで開けます。</td></tr>
+                <tr><td>PDF</td><td>印刷用の画面が開きます。印刷先で「PDF に保存」を選ぶと PDF になります。</td></tr>
+                <tr><td>すべて (ZIP)</td><td>すべてのファイルを .md にして、ZIP にまとめてダウンロードします。バックアップにも使えます。</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="prompt">
+        <h2>AIへの指示を作る</h2>
+        <p>ヘッダーの「💡 AIへの指示を作る」から、ChatGPT や Claude などの生成 AI に渡す指示文（プロンプト）のひな型を、エディタに挿入できます。</p>
+        <h3>メタプロンプト</h3>
+        <p>AI 自身に「最適なプロンプト」を作ってもらうためのひな型です。</p>
+        <ol>
+            <li>「📝 エディタにメタプロンプトを挿入」を押します。</li>
+            <li><code>[ここにあなたが達成したい目的を入力してください]</code> の部分に、AI にやってほしいことを書きます（例：ブログのタイトルを10個考えて）。</li>
+            <li>全文をコピーして、生成 AI に送ります。</li>
+            <li>AI が作ってくれたプロンプトを使って、目的の作業を頼みます。</li>
+        </ol>
+        <h3>汎用テンプレート</h3>
+        <p>次の5種類があります。<code>[ ]</code> で囲まれた部分を書き換えて使います。</p>
+        <ul>
+            <li><strong>📄 文章の要約：</strong>文字数と要点の数を指定して要約してもらいます。</li>
+            <li><strong>✅ 文章の校正：</strong>誤字・脱字、不自然な表現、文末のそろい方を確かめてもらいます。</li>
+            <li><strong>🌐 翻訳：</strong>言語とトーン（ビジネス／カジュアル）を指定して翻訳してもらいます。</li>
+            <li><strong>💻 コード解説：</strong>コードの処理内容を、初心者にもわかるように説明してもらいます。</li>
+            <li><strong>🧠 アイデア出し：</strong>テーマと数を指定してアイデアを出してもらいます。</li>
+        </ul>
+    </section>
+
+    <section id="storage">
+        <h2>データの保存とバックアップ</h2>
+        <p>ファイルは、お使いのブラウザの保存領域（localStorage）に保存されます。そのため、次の点に気をつけてください。</p>
+        <ul>
+            <li>別のブラウザや別の端末からは、同じファイルは見えません。</li>
+            <li>ブラウザの閲覧履歴やキャッシュ、サイトデータを消すと、ファイルも消えます。プライベートブラウズ（シークレットモード）では、ウィンドウを閉じると消えます。</li>
+            <li>保存できる量には上限があります（ブラウザによりますが、おおむね数MB）。上限に達するとメッセージが出るので、不要なファイルを削除してください。</li>
+        </ul>
+        <p>大切な文章は、ときどき「📁 ファイル操作」→「📦 すべてのMarkdown形式 (ZIP)」でバックアップしておくと安心です。このZIPは、あとからそのままインポートできます。</p>
+    </section>
+
+    <section id="trouble">
+        <h2>困ったとき</h2>
+        <dl>
+            <dt>書いていたファイルが見当たらない</dt>
+            <dd>ファイルのバーのドロップダウンで、ほかのファイルに切り替わっていないか確かめてください。いつもと違うブラウザやプライベートブラウズで開いている場合も、ファイルは表示されません。</dd>
+            <dt>別の PC やブラウザで続きを書きたい</dt>
+            <dd>元の環境で ZIP にまとめてエクスポートし、新しい環境でインポートしてください。</dd>
+            <dt>ドラッグ＆ドロップしても読み込まれない</dt>
+            <dd>拡張子が .md（または .markdown）のファイルか確かめてください。それでも読み込まれないときは、古い画面が残っている可能性があります。強制再読み込み（Mac は <code>Cmd + Shift + R</code>、Windows は <code>Ctrl + F5</code>）をしてください。</dd>
+            <dt>PDF の画面が開かない</dt>
+            <dd>ブラウザがポップアップをブロックしている可能性があります。このサイトのポップアップを許可してから、もう一度試してください。</dd>
+            <dt>最初の確認画面をまた表示したい</dt>
+            <dd>「次回以降表示しない」にチェックを入れた場合でも、ブラウザのサイトデータを消すと再び表示されます。ただし、ファイルも一緒に消えるので、先にバックアップしてください。</dd>
+        </dl>
+    </section>
+
+    <section id="disclaimer">
+        <h2>免責事項・提供者</h2>
+        <p>本ツールは <a href="https://crssrds.jp/" target="_blank" rel="noopener noreferrer">クロスロード株式会社</a> が提供する Markdown エディタです。ご利用にあたり、次の事項に同意したものとみなします。</p>
+        <ul>
+            <li>本ツールを利用して生じたいかなる損害についても、当方では責任を負いかねます。</li>
+            <li>入力されたデータはお使いのブラウザ内部（ローカル環境）にのみ保存され、外部サーバー等には送信されません。</li>
+            <li>ブラウザのキャッシュクリア等によりデータが失われる可能性があります。重要なデータは各自で保存してください。</li>
+        </ul>
+    </section>
+
+    <p class="help-back"><a href="#">↑ ページの先頭へ</a>　<a href="/">← エディタに戻る</a></p>
+</main>
+</Layout>

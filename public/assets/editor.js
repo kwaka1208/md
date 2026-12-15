@@ -670,18 +670,6 @@ function closeFileModalOnOutside(e) {
     if (e.target.id === 'fileModal') closeFileModal();
 }
 
-function openHelp() {
-    document.getElementById('helpModal').classList.add('active');
-}
-
-function closeHelp() {
-    document.getElementById('helpModal').classList.remove('active');
-}
-
-function closeHelpOnOutside(e) {
-    if (e.target.id === 'helpModal') closeHelp();
-}
-
 function openPromptModal() {
     document.getElementById('promptModal').classList.add('active');
 }
@@ -746,7 +734,6 @@ preview.addEventListener('scroll', function () {
 
 // ヘッダー
 document.getElementById('promptBtn').addEventListener('click', openPromptModal);
-document.getElementById('helpBtn').addEventListener('click', openHelp);
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
 
 // コントロールバー
@@ -755,10 +742,6 @@ document.getElementById('newFileBtn').addEventListener('click', createNewFile);
 document.getElementById('renameBtn').addEventListener('click', renameCurrentFile);
 document.getElementById('importZipInput').addEventListener('change', importZip);
 document.getElementById('fileModalBtn').addEventListener('click', openFileModal);
-
-// ヘルプモーダル
-document.getElementById('helpModal').addEventListener('click', closeHelpOnOutside);
-document.getElementById('helpCloseBtn').addEventListener('click', closeHelp);
 
 // プロンプトモーダル
 document.getElementById('promptModal').addEventListener('click', closePromptOnOutside);
