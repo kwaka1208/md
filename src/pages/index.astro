@@ -34,9 +34,7 @@ import Layout from '../layouts/Layout.astro';
 </div>
 
 <!-- ドラッグ＆ドロップ用オーバーレイ -->
-<div class="drop-overlay" id="dropOverlay">
-    <div class="drop-overlay-message">📄 ここにドロップして Markdown を読み込み</div>
-</div>
+<div class="drop-overlay" id="dropOverlay"></div>
 
 <!-- ヘルプモーダル -->
 <div class="modal-overlay" id="helpModal">
@@ -55,10 +53,10 @@ import Layout from '../layouts/Layout.astro';
             <ul>
                 <li><strong>自動保存：</strong> 入力した内容は自動的にブラウザに保存されます。</li>
                 <li><strong>複数ファイル：</strong> 「➕ 新規」から新しいファイルを作成し、ドロップダウンで切り替えられます。</li>
-                <li><strong>ドラッグ＆ドロップ：</strong> Markdownファイル（.md）を画面にドロップすると、新しいファイルとして追加されます。</li>
                 <li><strong>自動リスト：</strong> <code>- </code> や <code>1. </code> で改行するとリストが自動継続します。</li>
                 <li><strong>インデント：</strong> <code>Tab</code> キーで字下げ、<code>Shift + Tab</code> で字下げを戻せます。</li>
-                <li><strong>出力：</strong> HTML形式やMarkdown形式でのコピー、ファイルダウンロードが可能です。</li>
+                <li><strong>出力：</strong> 「📁 ファイル操作」から、Markdown・HTML形式でのコピーと、Markdown・HTML・PDF形式でのダウンロードができます。すべてのファイルをZIPでまとめてエクスポートすることもできます。</li>
+                <li><strong>読み込み：</strong> Markdownファイル（.md）を画面にドラッグ＆ドロップすると、新しいファイルとして追加されます。複数のファイルをまとめてドロップすることもできます。ZIPファイルは「📁 ファイル操作」→「インポート」から読み込めます。</li>
             </ul>
 
             <hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0 15px;">
@@ -182,6 +180,7 @@ import Layout from '../layouts/Layout.astro';
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
                 <button class="btn" style="justify-content: flex-start;" id="importZipBtn">📂 Markdown形式 (ZIP)</button>
             </div>
+            <p style="font-size: 0.85rem; opacity: 0.8; margin-top: -10px; margin-bottom: 20px;">.md ファイルは、画面にドラッグ＆ドロップしても読み込めます。</p>
 
             <h3 style="margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 5px; color: #d73a49;">危険な操作</h3>
             <div style="display: flex; flex-direction: column; gap: 10px;">

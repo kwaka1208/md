@@ -84,7 +84,7 @@ const copyright = 'crossroads inc.';
     />
     <meta name="msapplication-TileColor" content="#003f5c" />
     <meta name="theme-color" content="#003f5c" />
-    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href={`/assets/style.css?v=${pkg.version}`} />
   </head>
   <body>
     <slot />
@@ -101,6 +101,6 @@ const copyright = 'crossroads inc.';
         </span>
       </div>
     </footer>
-    <script src="/assets/editor.js" is:inline></script>
+    <script src={`/assets/editor.js?v=${pkg.version}`} is:inline></script>
   </body>
 </html>
